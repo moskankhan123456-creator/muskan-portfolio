@@ -1,0 +1,1162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muskan Ijaz | AI Engineer & Entrepreneur</title>
+<meta name="description" content="Muskan Ijaz — AI Engineer and AI Entrepreneur building intelligent solutions and exploring innovative technology.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#0b080c;
+  --surface:#151017;
+  --surface2:#211723;
+  --pink:#d9a6c8;
+  --lavender:#bca4d0;
+  --white:#f7f0f5;
+  --muted:#b6aab5;
+  --line:rgba(231,190,222,.20);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+::selection {
+  background:var(--pink);
+  color:#140e14;
+}
+
+/* LOADER */
+
+.loader {
+  position:fixed;
+  inset:0;
+  background:#0b080c;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  animation:loaderOut 1s ease 1.7s forwards;
+}
+
+.loader h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(35px,8vw,65px);
+  color:var(--pink);
+  letter-spacing:3px;
+}
+
+.loader p {
+  color:var(--muted);
+  letter-spacing:5px;
+  font-size:10px;
+  margin-top:15px;
+}
+
+@keyframes loaderOut {
+  to {
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
+}
+
+/* NAVBAR */
+
+header {
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:1000;
+  padding:22px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(11,8,12,.78);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  letter-spacing:2px;
+}
+
+.logo span {
+  color:var(--pink);
+}
+
+nav {
+  display:flex;
+  gap:28px;
+}
+
+nav a {
+  font-size:12px;
+  color:var(--muted);
+  transition:.3s;
+}
+
+nav a:hover {
+  color:var(--pink);
+}
+
+.menu-btn {
+  display:none;
+  background:none;
+  color:white;
+  border:0;
+  font-size:25px;
+  cursor:pointer;
+}
+
+/* GENERAL */
+
+section {
+  padding:115px 8%;
+  position:relative;
+}
+
+.section-label {
+  color:var(--pink);
+  letter-spacing:4px;
+  font-size:11px;
+  margin-bottom:22px;
+  text-transform:uppercase;
+}
+
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(35px,5vw,60px);
+  line-height:1.15;
+  font-weight:400;
+  margin-bottom:25px;
+}
+
+.description {
+  color:var(--muted);
+  line-height:1.9;
+  max-width:650px;
+  font-size:15px;
+}
+
+/* HERO */
+
+.hero {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding-top:140px;
+  overflow:hidden;
+  background:
+  radial-gradient(ellipse at 80% 45%,rgba(133,79,119,.19),transparent 45%),
+  linear-gradient(120deg,#0b080c,#130c14);
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:750px;
+}
+
+.hero-small {
+  color:var(--pink);
+  letter-spacing:5px;
+  font-size:11px;
+  margin-bottom:35px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(65px,11vw,130px);
+  line-height:.98;
+  font-weight:500;
+  letter-spacing:-5px;
+  margin-bottom:30px;
+}
+
+.hero h1 span {
+  color:var(--pink);
+  display:block;
+}
+
+.hero h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(27px,4vw,43px);
+  font-weight:400;
+  line-height:1.3;
+  max-width:700px;
+  margin-bottom:22px;
+}
+
+.hero p {
+  color:var(--muted);
+  line-height:1.8;
+  max-width:590px;
+}
+
+.buttons {
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-top:38px;
+}
+
+.btn {
+  padding:16px 27px;
+  display:inline-block;
+  border:1px solid var(--pink);
+  font-size:13px;
+  transition:.3s;
+}
+
+.btn.primary {
+  background:var(--pink);
+  color:#170e17;
+}
+
+.btn:hover {
+  background:var(--lavender);
+  color:#140d15;
+  transform:translateY(-4px);
+}
+
+.hero-bottom {
+  margin-top:80px;
+  padding-top:22px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+/* FLOATING ORBIT */
+
+.orbit-scene {
+  position:absolute;
+  right:5%;
+  top:23%;
+  width:390px;
+  height:390px;
+  display:grid;
+  place-items:center;
+  opacity:.85;
+}
+
+.orbit {
+  position:absolute;
+  width:100%;
+  height:100%;
+  border:1px solid rgba(220,175,214,.35);
+  border-radius:50%;
+  animation:rotate 18s linear infinite;
+}
+
+.orbit.two {
+  width:75%;
+  height:75%;
+  transform:rotate(60deg);
+  border-color:rgba(185,157,207,.55);
+  animation:rotateReverse 13s linear infinite;
+}
+
+.orbit.three {
+  width:58%;
+  height:100%;
+  transform:rotate(60deg);
+  animation:rotate 22s linear infinite;
+}
+
+.orbit::before {
+  content:"";
+  position:absolute;
+  top:10%;
+  left:10%;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--pink);
+  box-shadow:0 0 25px var(--pink);
+}
+
+.sphere {
+  width:155px;
+  height:155px;
+  border-radius:50%;
+  background:
+  radial-gradient(circle at 30% 25%,#f7dff2,#c99bc9 30%,#684b72 75%,#241629);
+  box-shadow:
+  0 0 55px rgba(205,149,206,.25),
+  inset -18px -20px 35px rgba(0,0,0,.45);
+  animation:float 5s ease-in-out infinite;
+}
+
+@keyframes rotate {
+  to {transform:rotate(360deg);}
+}
+
+@keyframes rotateReverse {
+  to {transform:rotate(-360deg);}
+}
+
+@keyframes float {
+  50% {transform:translateY(-22px);}
+}
+
+/* ABOUT */
+
+.about {
+  background:#100c11;
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.quote {
+  font-family:'Playfair Display',serif;
+  font-size:100px;
+  color:var(--pink);
+  line-height:1;
+}
+
+.about-text {
+  color:var(--muted);
+  font-size:15px;
+  line-height:2;
+  margin-bottom:20px;
+}
+
+.info-block {
+  padding:22px 0;
+  border-top:1px solid var(--line);
+}
+
+.info-block h4 {
+  color:var(--pink);
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:10px;
+}
+
+.info-block p {
+  color:var(--muted);
+  line-height:1.8;
+}
+
+/* SKILLS */
+
+.skills-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:45px;
+}
+
+.skill-card {
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:30px 24px;
+  min-height:180px;
+  transition:.4s;
+}
+
+.skill-card:hover {
+  transform:translateY(-8px);
+  background:var(--surface2);
+  border-color:var(--pink);
+}
+
+.skill-card h3 {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  margin-bottom:18px;
+  color:var(--pink);
+}
+
+.skill-card p {
+  color:var(--muted);
+  line-height:2;
+  font-size:13px;
+}
+
+/* PROJECTS */
+
+.projects {
+  background:#100c11;
+}
+
+.project-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:24px;
+  margin-top:45px;
+}
+
+.project-card {
+  border:1px solid var(--line);
+  background:#171119;
+  overflow:hidden;
+  transition:.4s;
+}
+
+.project-card:hover {
+  transform:translateY(-9px);
+  border-color:var(--pink);
+}
+
+.project-art {
+  height:250px;
+  background:
+  radial-gradient(circle at 50% 50%,#bd91bb,#503852 48%,#201624 80%);
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.project-art::before {
+  content:"";
+  position:absolute;
+  width:210px;
+  height:210px;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:50%;
+  animation:rotate 18s linear infinite;
+}
+
+.project-art::after {
+  content:"";
+  position:absolute;
+  width:150px;
+  height:150px;
+  border:1px solid rgba(255,255,255,.4);
+  transform:rotate(45deg);
+}
+
+.project-art span {
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  z-index:2;
+}
+
+.project-info {
+  padding:30px;
+}
+
+.project-info small {
+  color:var(--pink);
+  letter-spacing:3px;
+  font-size:10px;
+}
+
+.project-info h3 {
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  font-weight:400;
+  margin:17px 0;
+}
+
+.project-info p {
+  color:var(--muted);
+  line-height:1.8;
+  font-size:14px;
+}
+
+/* INNOVATION */
+
+.innovation-list {
+  margin-top:45px;
+}
+
+.innovation-item {
+  display:flex;
+  align-items:center;
+  gap:35px;
+  padding:26px 0;
+  border-bottom:1px solid var(--line);
+  transition:.3s;
+}
+
+.innovation-item:hover {
+  padding-left:15px;
+  color:var(--pink);
+}
+
+.innovation-item span {
+  color:var(--pink);
+  font-size:13px;
+}
+
+.innovation-item h3 {
+  font-size:20px;
+  font-weight:400;
+}
+
+/* VISION */
+
+.vision {
+  background:linear-gradient(120deg,#1c1220,#100c11);
+}
+
+.vision-content {
+  border-left:3px solid var(--pink);
+  padding:15px 0 15px 40px;
+  max-width:850px;
+}
+
+.vision-content p {
+  color:var(--muted);
+  line-height:2;
+  margin-top:22px;
+}
+
+/* JOURNEY */
+
+.journey {
+  background:#100c11;
+}
+
+.timeline {
+  margin-top:50px;
+  border-left:1px solid var(--pink);
+  padding-left:35px;
+}
+
+.timeline-item {
+  position:relative;
+  padding-bottom:55px;
+}
+
+.timeline-item::before {
+  content:"";
+  position:absolute;
+  left:-42px;
+  top:7px;
+  height:13px;
+  width:13px;
+  background:var(--pink);
+  border-radius:50%;
+  box-shadow:0 0 15px var(--pink);
+}
+
+.timeline-item small {
+  color:var(--pink);
+  letter-spacing:3px;
+}
+
+.timeline-item h3 {
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  font-weight:400;
+  margin:13px 0;
+}
+
+.timeline-item p {
+  color:var(--muted);
+  line-height:1.8;
+}
+
+/* CONTACT */
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  margin-top:40px;
+}
+
+.contact-links {
+  display:flex;
+  flex-direction:column;
+  gap:25px;
+  margin-top:35px;
+}
+
+.contact-links a {
+  width:fit-content;
+  border-bottom:1px solid var(--line);
+  padding-bottom:10px;
+  transition:.3s;
+}
+
+.contact-links a:hover {
+  color:var(--pink);
+  border-color:var(--pink);
+}
+
+.contact-form {
+  display:flex;
+  flex-direction:column;
+  gap:17px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width:100%;
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:17px;
+  color:white;
+  font:inherit;
+  outline:none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color:var(--pink);
+}
+
+.contact-form textarea {
+  min-height:140px;
+  resize:vertical;
+}
+
+.contact-form button {
+  padding:16px;
+  border:0;
+  background:var(--pink);
+  color:#170e17;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid var(--line);
+  padding:30px 8%;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* REVEAL ANIMATION */
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .9s ease,transform .9s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .orbit-scene {
+    right:-130px;
+    top:25%;
+    opacity:.27;
+    transform:scale(.85);
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns:1fr;
+    gap:35px;
+  }
+
+  .skills-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  nav {
+    display:none;
+    position:absolute;
+    top:75px;
+    left:0;
+    width:100%;
+    padding:25px;
+    background:#140e16;
+    flex-direction:column;
+    gap:23px;
+  }
+
+  nav.active {
+    display:flex;
+  }
+
+  .menu-btn {
+    display:block;
+  }
+}
+
+@media(max-width:550px) {
+  section {
+    padding:90px 7%;
+  }
+
+  header {
+    padding:19px 7%;
+  }
+
+  .hero h1 {
+    letter-spacing:-3px;
+  }
+
+  .hero {
+    min-height:95vh;
+  }
+
+  .skills-grid,
+  .project-grid {
+    grid-template-columns:1fr;
+  }
+
+  .project-art {
+    height:210px;
+  }
+
+  .section-title {
+    font-size:38px;
+  }
+
+  .hero-bottom {
+    margin-top:55px;
+    line-height:2;
+  }
+
+  .buttons {
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .btn {
+    text-align:center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader">
+  <h1>Muskan Ijaz</h1>
+  <p>ARTIFICIAL INTELLIGENCE</p>
+</div>
+
+<header>
+  <a href="#home" class="logo">MUSKAN <span>IJAZ.</span></a>
+
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Expertise</a>
+    <a href="#projects">Projects</a>
+    <a href="#innovation">Innovation</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+  <div class="orbit-scene">
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+    <div class="orbit three"></div>
+    <div class="sphere"></div>
+  </div>
+
+  <div class="hero-content reveal">
+    <div class="hero-small">AI ENGINEER &nbsp; / &nbsp; AI ENTREPRENEUR</div>
+
+    <h1>Muskan <span>Ijaz.</span></h1>
+
+    <h2>Building Intelligent Solutions. Creating Tomorrow's Opportunities.</h2>
+
+    <p>
+      Exploring the power of Artificial Intelligence to transform
+      ideas into intelligent products, innovative solutions,
+      and meaningful businesses.
+    </p>
+
+    <div class="buttons">
+      <a href="#projects" class="btn primary">Explore My Projects ↗</a>
+      <a href="#contact" class="btn">Let's Connect ↗</a>
+    </div>
+
+    <div class="hero-bottom">
+      BSc Artificial Intelligence &nbsp; · &nbsp;
+      Bahauddin Zakariya University, Multan
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-grid">
+
+    <div class="reveal">
+      <div class="section-label">01 / THE PERSON BEHIND THE WORK</div>
+      <h2 class="section-title">Curiosity with a purpose.</h2>
+      <div class="quote">“</div>
+      <p class="about-text">
+        I'm Muskan Ijaz, an Artificial Intelligence student and
+        technology enthusiast drawn to the possibilities that
+        emerge when thoughtful engineering meets ambitious ideas.
+        My journey is grounded in technical learning,
+        experimentation, and a commitment to solving meaningful problems.
+      </p>
+
+      <p class="about-text">
+        My vision is to become an AI Engineer and build
+        technology-driven businesses that solve real-world problems.
+        I'm developing the skills to turn emerging AI capabilities
+        into practical, intelligent solutions with lasting value.
+      </p>
+    </div>
+
+    <div class="reveal">
+      <div class="info-block">
+        <h4>EDUCATION</h4>
+        <p>Bachelor of Science in Artificial Intelligence (3rd Semester)</p>
+      </div>
+
+      <div class="info-block">
+        <h4>UNIVERSITY</h4>
+        <p>Bahauddin Zakariya University, Multan</p>
+      </div>
+
+      <div class="info-block">
+        <h4>PROFESSIONAL DIRECTION</h4>
+        <p>AI Engineering · Intelligent Systems · Entrepreneurship</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="reveal">
+    <div class="section-label">02 / TECHNICAL EXPERTISE</div>
+    <h2 class="section-title">The tools to build what's next.</h2>
+    <p class="description">
+      A growing technical foundation spanning programming,
+      intelligent systems, and the tools that bring ideas into production.
+    </p>
+  </div>
+
+  <div class="skills-grid">
+
+    <div class="skill-card reveal">
+      <h3>Programming</h3>
+      <p>Python<br>C++<br>Problem Solving</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <h3>Artificial Intelligence</h3>
+      <p>Artificial Intelligence<br>Machine Learning<br>Generative AI</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <h3>Intelligent Systems</h3>
+      <p>AI Agents<br>Large Language Models<br>Multi-Agent Systems</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <h3>Development</h3>
+      <p>HTML<br>Web Development<br>Git & GitHub</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <h3>Data & Databases</h3>
+      <p>SQL<br>Database Management<br>Structured Data</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <h3>Core Foundation</h3>
+      <p>Logical Thinking<br>Analytical Skills<br>Problem Solving</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="reveal">
+    <div class="section-label">03 / SELECTED WORK</div>
+    <h2 class="section-title">Ideas made tangible.</h2>
+    <p class="description">
+      Projects and concepts exploring intelligent technology,
+      practical software, and innovative business solutions.
+    </p>
+  </div>
+
+  <div class="project-grid">
+
+    <article class="project-card reveal">
+      <div class="project-art"><span>VENTUREMIND / AI</span></div>
+      <div class="project-info">
+        <small>MULTI-AGENT SYSTEMS</small>
+        <h3>VentureMind AI</h3>
+        <p>
+          A multi-agent AI business assistant concept exploring
+          how specialized agents can support entrepreneurial
+          thinking and business workflows.
+        </p>
+      </div>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-art"><span>AI / CHATBOT</span></div>
+      <div class="project-info">
+        <small>CONVERSATIONAL AI</small>
+        <h3>AI Chatbot</h3>
+        <p>
+          A conversational AI project exploring intuitive
+          interactions and useful, responsive digital assistance.
+        </p>
+      </div>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-art"><span>ENGINEER / PORTFOLIO</span></div>
+      <div class="project-info">
+        <small>WEB DEVELOPMENT</small>
+        <h3>AI Engineer Portfolio</h3>
+        <p>
+          A personal web presence designed to communicate
+          technical interests, selected work, and an evolving
+          AI engineering journey.
+        </p>
+      </div>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-art"><span>GRADE / CALCULATOR</span></div>
+      <div class="project-info">
+        <small>PRACTICAL SOFTWARE</small>
+        <h3>Student Grade Calculator</h3>
+        <p>
+          A focused utility project applying programming
+          and problem-solving to academic grade calculations.
+        </p>
+      </div>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-art"><span>DATA / SYSTEMS</span></div>
+      <div class="project-info">
+        <small>DATABASE SYSTEMS</small>
+        <h3>Database & ERP Solutions</h3>
+        <p>
+          Explorations in structured data and enterprise
+          resource planning solutions for organized business operations.
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="innovation">
+  <div class="reveal">
+    <div class="section-label">04 / AI & INNOVATION LAB</div>
+    <h2 class="section-title">Where curiosity becomes possibility.</h2>
+    <p class="description">
+      An evolving space for the ideas, systems, and emerging
+      capabilities shaping the next generation of intelligent products.
+    </p>
+  </div>
+
+  <div class="innovation-list reveal">
+    <div class="innovation-item">
+      <span>01</span><h3>Agentic AI</h3>
+    </div>
+    <div class="innovation-item">
+      <span>02</span><h3>Generative AI</h3>
+    </div>
+    <div class="innovation-item">
+      <span>03</span><h3>Intelligent Automation</h3>
+    </div>
+    <div class="innovation-item">
+      <span>04</span><h3>AI-Powered Business Solutions</h3>
+    </div>
+    <div class="innovation-item">
+      <span>05</span><h3>Multi-Agent Systems</h3>
+    </div>
+  </div>
+</section>
+
+<section class="vision">
+  <div class="vision-content reveal">
+    <div class="section-label">05 / ENTREPRENEURIAL VISION</div>
+    <h2 class="section-title">Beyond Engineering. Into Innovation.</h2>
+    <p>
+      My ambition is to combine Artificial Intelligence,
+      business strategy, and entrepreneurship to develop
+      solutions that create meaningful impact.
+    </p>
+    <p>
+      I believe the future belongs to those who can transform
+      complex technology into simple, useful, and scalable
+      experiences. My goal is to build intelligent products
+      and businesses that make a difference.
+    </p>
+  </div>
+</section>
+
+<section class="journey" id="journey">
+  <div class="reveal">
+    <div class="section-label">06 / MY JOURNEY</div>
+    <h2 class="section-title">A journey in progress.</h2>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <small>FOUNDATION</small>
+      <h3>Education in Artificial Intelligence</h3>
+      <p>
+        Bachelor of Science in Artificial Intelligence
+        (3rd Semester) at Bahauddin Zakariya University, Multan.
+      </p>
+    </div>
+
+    <div class="timeline-item reveal">
+      <small>EXPLORATION</small>
+      <h3>Building Technical Fluency</h3>
+      <p>
+        Learning programming, machine learning, generative AI,
+        databases, and the tools behind intelligent systems.
+      </p>
+    </div>
+
+    <div class="timeline-item reveal">
+      <small>APPLICATION</small>
+      <h3>Turning Learning into Projects</h3>
+      <p>
+        Exploring AI assistants, conversational experiences,
+        practical software, and database-driven solutions.
+      </p>
+    </div>
+
+    <div class="timeline-item reveal">
+      <small>THE HORIZON</small>
+      <h3>Engineering with an Entrepreneurial Outlook</h3>
+      <p>
+        Working toward building innovative AI-powered products
+        and technology-driven businesses.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="reveal">
+    <div class="section-label">07 / CONNECT WITH ME</div>
+    <h2 class="section-title">Let's build a conversation.</h2>
+    <p class="description">
+      Interested in AI, collaboration, or the ideas shaping
+      tomorrow? I'd love to hear from you.
+    </p>
+  </div>
+
+  <div class="contact-grid">
+
+    <div class="contact-links reveal">
+      <a href="https://www.linkedin.com/in/muskan-ijaz-9b9173436/" target="_blank">LinkedIn ↗</a>
+
+      <a href="https://github.com/moskankhan123456-creator" target="_blank">GitHub ↗</a>
+
+      <a href="mailto:musknkhan342@gmail.com">musknkhan342@gmail.com ↗</a>
+    </div>
+
+    <form class="contact-form reveal" onsubmit="sendEmail(event)">
+      <input id="name" type="text" placeholder="Your Name" required>
+      <input id="email" type="email" placeholder="Email Address" required>
+      <textarea id="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message ↗</button>
+    </form>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>© 2026 Muskan Ijaz. All Rights Reserved.</span>
+  <span>Designed with purpose · Powered by curiosity.</span>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("active");
+}
+
+document.querySelectorAll("nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("nav").classList.remove("active");
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+function sendEmail(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const message = document.getElementById("message").value;
+
+  const subject = encodeURIComponent("Portfolio Contact - " + name);
+  const body = encodeURIComponent(
+    "Name: " + name +
+    "\nEmail: " + email +
+    "\n\nMessage:\n" + message
+  );
+
+  window.location.href =
+    "mailto:musknkhan342@gmail.com?subject=" +
+    subject + "&body=" + body;
+}
+</script>
+
+</body>
+</html>
